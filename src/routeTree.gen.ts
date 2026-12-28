@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BanInRouteImport } from './routes/ban-in'
+import { Route as KyNangRouteImport } from './routes/ky-nang'
+import { Route as LienHeRouteImport } from './routes/lien-he'
+import { Route as DuAnIndexRouteImport } from './routes/du-an.index'
+import { Route as DuAnSlugRouteImport } from './routes/du-an.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BanInRoute = BanInRouteImport.update({
+  id: '/ban-in',
+  path: '/ban-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KyNangRoute = KyNangRouteImport.update({
+  id: '/ky-nang',
+  path: '/ky-nang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LienHeRoute = LienHeRouteImport.update({
+  id: '/lien-he',
+  path: '/lien-he',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuAnIndexRoute = DuAnIndexRouteImport.update({
+  id: '/du-an/',
+  path: '/du-an/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuAnSlugRoute = DuAnSlugRouteImport.update({
+  id: '/du-an/$slug',
+  path: '/du-an/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ban-in': typeof BanInRoute
+  '/ky-nang': typeof KyNangRoute
+  '/lien-he': typeof LienHeRoute
+  '/du-an/$slug': typeof DuAnSlugRoute
+  '/du-an/': typeof DuAnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ban-in': typeof BanInRoute
+  '/ky-nang': typeof KyNangRoute
+  '/lien-he': typeof LienHeRoute
+  '/du-an/$slug': typeof DuAnSlugRoute
+  '/du-an': typeof DuAnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ban-in': typeof BanInRoute
+  '/ky-nang': typeof KyNangRoute
+  '/lien-he': typeof LienHeRoute
+  '/du-an/$slug': typeof DuAnSlugRoute
+  '/du-an/': typeof DuAnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/ban-in' | '/ky-nang' | '/lien-he' | '/du-an/$slug' | '/du-an/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/ban-in' | '/ky-nang' | '/lien-he' | '/du-an/$slug' | '/du-an'
+  id:
+    | '__root__'
+    | '/'
+    | '/ban-in'
+    | '/ky-nang'
+    | '/lien-he'
+    | '/du-an/$slug'
+    | '/du-an/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BanInRoute: typeof BanInRoute
+  KyNangRoute: typeof KyNangRoute
+  LienHeRoute: typeof LienHeRoute
+  DuAnSlugRoute: typeof DuAnSlugRoute
+  DuAnIndexRoute: typeof DuAnIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ban-in': {
+      id: '/ban-in'
+      path: '/ban-in'
+      fullPath: '/ban-in'
+      preLoaderRoute: typeof BanInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ky-nang': {
+      id: '/ky-nang'
+      path: '/ky-nang'
+      fullPath: '/ky-nang'
+      preLoaderRoute: typeof KyNangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lien-he': {
+      id: '/lien-he'
+      path: '/lien-he'
+      fullPath: '/lien-he'
+      preLoaderRoute: typeof LienHeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/du-an/': {
+      id: '/du-an/'
+      path: '/du-an'
+      fullPath: '/du-an/'
+      preLoaderRoute: typeof DuAnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/du-an/$slug': {
+      id: '/du-an/$slug'
+      path: '/du-an/$slug'
+      fullPath: '/du-an/$slug'
+      preLoaderRoute: typeof DuAnSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BanInRoute: BanInRoute,
+  KyNangRoute: KyNangRoute,
+  LienHeRoute: LienHeRoute,
+  DuAnSlugRoute: DuAnSlugRoute,
+  DuAnIndexRoute: DuAnIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
