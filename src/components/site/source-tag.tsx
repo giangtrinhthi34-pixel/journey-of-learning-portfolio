@@ -6,6 +6,7 @@ const styles: Record<Source, string> = {
   doc: "border-primary/50 text-primary",
   proposed: "border-dashed border-foreground/50 text-foreground",
   missing: "border-destructive/60 border-dashed text-destructive",
+  roleplay: "border-foreground bg-foreground text-background",
 };
 
 export function SourceTag({ source }: { source: Source }) {
@@ -23,7 +24,7 @@ export function SourceTag({ source }: { source: Source }) {
 export function SourceLegend() {
   return (
     <dl className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-muted-foreground">
-      {(["brief", "doc", "proposed", "missing"] as const).map((source) => (
+      {(["brief", "doc", "proposed", "missing", "roleplay"] as const).map((source) => (
         <div key={source} className="flex items-center gap-2">
           <dt>
             <SourceTag source={source} />

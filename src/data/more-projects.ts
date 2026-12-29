@@ -7,7 +7,6 @@ const fig = (slug: string, n: number, caption: string) => ({
 
 const PY = "phu-yen-da-phuong-tien";
 const MXH = "mang-xa-hoi-sinh-vien";
-const DL = "du-lieu-ca-nhan";
 
 export const extendedProjects: Project[] = [
   {
@@ -20,6 +19,7 @@ export const extendedProjects: Project[] = [
     documentTitle: "Báo cáo dự án sáng tạo nội dung số đa phương tiện",
     date: "Tháng 11/2026",
     pages: 11,
+    status: ["Nêu trong tài liệu", "Cần tệp xuất bản cuối"],
     intro: {
       source: "doc",
       text: "Chiến dịch mini “Phú Yên – Miền ký ức bước ra từ màn ảnh” khai thác bộ phim “Tôi thấy hoa vàng trên cỏ xanh” (đạo diễn Victor Vũ, 2015) để quảng bá du lịch địa phương.",
@@ -108,6 +108,7 @@ export const extendedProjects: Project[] = [
     documentTitle: "Báo cáo phân tích nghiên cứu xã hội học: Mối liên quan giữa việc sử dụng mạng xã hội và mức độ hài lòng với cuộc sống của sinh viên",
     date: "Tháng 9/2026",
     pages: 5,
+    status: ["Mô phỏng — mẫu giả định N = 100"],
     caveat: "Toàn bộ số liệu trong dự án này là dữ liệu khảo sát giả định (N = 100), dùng để thực hành phân tích. Đây không phải kết quả khảo sát thực tế.",
     intro: {
       source: "doc",
@@ -178,77 +179,5 @@ export const extendedProjects: Project[] = [
     ],
     links: [],
     missing: ["Bộ dữ liệu gốc và tên công cụ phân tích."],
-  },
-];
-
-export const supplementaryProjects: Project[] = [
-  {
-    slug: DL,
-    category: "supplementary",
-    code: "Bổ sung",
-    theme: "Gìn giữ",
-    title: "Tổ chức và quản lý dữ liệu cá nhân",
-    summary: "Một hệ thống thư mục, quy tắc đặt tên và kế hoạch sao lưu cho tình huống giả định.",
-    documentTitle: "Báo cáo thực hành: Tổ chức và quản lý dữ liệu cá nhân",
-    pages: 4,
-    caveat: "Tình huống, hình minh họa và số liệu (176/200 tệp, 88%) là ví dụ giả định, không phải ảnh chụp thiết bị hay số liệu thật.",
-    intro: {
-      source: "doc",
-      text: "Trong tình huống giả định, tài liệu học tập, ảnh, video và giấy tờ nằm rải rác ở Desktop, Downloads và Documents, tên tệp chung chung và chưa có lịch sao lưu.",
-    },
-    objectives: {
-      source: "proposed",
-      text: "Đánh giá tình trạng dữ liệu, thiết kế cách phân loại và đặt tên, lập phương án sao lưu.",
-    },
-    task: {
-      source: "doc",
-      items: ["Đánh giá trước khi tổ chức", "Thiết kế phân loại và đặt tên", "Tổ chức lại dữ liệu", "Lập chiến lược sao lưu", "Nêu thách thức và lợi ích"],
-    },
-    process: {
-      source: "doc",
-      items: [
-        "Rà soát và nhận diện tệp quan trọng, trùng lặp, chưa rõ",
-        "Tạo thư mục gốc và thư mục con",
-        "Di chuyển, đổi tên, giữ phiên bản cần thiết",
-        "Mở thử tệp, chỉ xóa bản trùng sau khi xác nhận",
-        "Ghi nhận số tệp đã xử lý",
-      ],
-    },
-    tools: { source: "doc", items: ["Thư mục trên máy tính", "Google Drive hoặc OneDrive", "Ổ cứng ngoài"] },
-    product: {
-      source: "doc",
-      text: "Cấu trúc DU_LIEU_CA_NHAN, quy tắc đặt tên YYYY-MM-DD_ChuDe_NoiDung_vXX và lịch sao lưu đám mây hằng tuần, ổ cứng hằng tháng.",
-    },
-    reflection: {
-      source: "proposed",
-      text: "Sắp xếp dữ liệu là một thói quen hơn là một lần dọn dẹp: lưu đúng chỗ ngay từ đầu dễ hơn nhiều so với tìm lại về sau.",
-    },
-    outcomes: {
-      source: "doc",
-      items: ["Giảm thời gian tìm kiếm", "Hạn chế nhầm lẫn phiên bản", "Tăng khả năng khôi phục nhờ sao lưu hai nơi"],
-    },
-    features: [
-      {
-        kind: "tree",
-        title: "Cây thư mục",
-        root: "DU_LIEU_CA_NHAN",
-        branches: [
-          { name: "01_HOC_TAP", hint: "Tài liệu môn học" },
-          { name: "02_HINH_ANH", hint: "Ảnh cá nhân, học tập" },
-          { name: "03_VIDEO", hint: "Video dự án, cá nhân" },
-          { name: "04_TAI_LIEU_CA_NHAN", hint: "Hồ sơ, giấy tờ" },
-          { name: "05_DU_AN", hint: "Tệp theo từng dự án" },
-          { name: "06_LUU_TRU", hint: "Tài liệu cũ theo năm" },
-        ],
-      },
-    ],
-    figures: [
-      fig(DL, 1, "Trước khi sắp xếp (minh họa giả định)"),
-      fig(DL, 2, "Thư mục cấp cao (minh họa giả định)"),
-      fig(DL, 3, "Thư mục con và tên tệp (minh họa giả định)"),
-      fig(DL, 4, "Sao lưu (minh họa giả định)"),
-    ],
-    links: [],
-    missing: ["Số liệu và ảnh chụp từ việc sắp xếp dữ liệu thật."],
   },
 ];

@@ -1,3 +1,4 @@
+import { transparencyRows } from "./projects";
 import type { Block } from "./types";
 
 export type Skill = {
@@ -5,67 +6,62 @@ export type Skill = {
   vietnamese: string;
   description: string;
   evidence: { slug: string; detail: string }[];
-  limit: string;
+  challenge: string;
+  fix: string;
+  next: string;
 };
 
 export const skills: Skill[] = [
   {
-    name: "Information Literacy",
-    vietnamese: "Năng lực thông tin",
-    description: "Đặt từ khóa, tìm tài liệu học thuật, đối chiếu nguồn và cân nhắc mức độ kết luận mà nguồn cho phép.",
+    name: "Quản lý & thẩm định dữ liệu",
+    vietnamese: "Data Management & Verification",
+    description:
+      "Tổ chức tệp, thư mục, phiên bản và sao lưu; tìm tài liệu học thuật, đối chiếu nguồn và cân nhắc mức độ kết luận mà nguồn cho phép.",
     evidence: [
+      { slug: "quan-ly-tep-thu-muc", detail: "12 thao tác tạo, sao chép, di chuyển, xóa, khôi phục; thiết kế cây thư mục và lịch sao lưu" },
       { slug: "danh-gia-nguon-thong-tin", detail: "11 nguồn đánh giá theo năm tiêu chí, trích dẫn Harvard" },
-      { slug: "phu-yen-da-phuong-tien", detail: "Phân tách ba nhóm tư liệu để kiểm chứng" },
     ],
-    limit: "Minh chứng ở quy mô bài tập, chưa phải một tổng quan tài liệu có hệ thống.",
+    challenge: "Phân biệt sao chép với di chuyển, bản gốc với bản trùng; nguồn chính thức vẫn có thể mang tính quảng bá.",
+    fix: "Quy ước đặt tên và một nguồn dữ liệu duy nhất; đối chiếu từng nguồn theo năm tiêu chí trước khi xếp hạng.",
+    next: "Thực hiện một tổng quan tài liệu có hệ thống trên dữ liệu thật, có sự đồng ý của người tham gia.",
   },
   {
-    name: "Digital Content Creation",
-    vietnamese: "Sáng tạo nội dung số",
-    description: "Lên ý tưởng và trình bày cùng một thông điệp qua bài viết, infographic và video ngắn.",
-    evidence: [
-      { slug: "phu-yen-da-phuong-tien", detail: "Kế hoạch và quy trình cho ba định dạng nội dung" },
-      { slug: "sang-tao-voi-ai-tao-sinh", detail: "Bài viết chuyên đề kết hợp infographic" },
-    ],
-    limit: "Các tệp sản phẩm xuất bản cuối cùng chưa được đính kèm.",
+    name: "Hợp tác & điều phối nhóm",
+    vietnamese: "Digital Collaboration",
+    description:
+      "Phân công, đồng soạn thảo, họp trực tuyến và giữ một nguồn tài liệu chung với Zalo, Google Docs, Google Drive và Zoom.",
+    evidence: [{ slug: "hop-tac-truc-tuyen", detail: "Một tuần làm việc nhóm với bốn công cụ, cây thư mục ba cấp và phân quyền truy cập" }],
+    challenge: "Đồng soạn thảo gây ghi đè và lệch định dạng; phòng Zoom miễn phí giới hạn 40 phút; tệp gửi rời rạc dễ dùng nhầm bản cũ.",
+    fix: "Phân vùng theo người phụ trách, chế độ Đề xuất và Lịch sử phiên bản; gửi chương trình họp trước; mọi tệp đặt trên Drive kèm mã phiên bản.",
+    next: "Áp dụng quy chuẩn điều phối cho một dự án nhóm dài hạn hơn, có bảng phân công và đánh giá giữa kỳ.",
   },
   {
-    name: "Data Organisation",
-    vietnamese: "Tổ chức dữ liệu",
-    description: "Đặt cấu trúc thư mục, quy tắc tên tệp, phiên bản và sao lưu.",
+    name: "Prompt & nội dung số",
+    vietnamese: "Prompting & Digital Content",
+    description:
+      "Viết prompt có vai trò, bối cảnh, cấu trúc, ví dụ mẫu và ràng buộc; chuyển một thông điệp qua bài viết, infographic và video ngắn.",
     evidence: [
-      { slug: "quan-ly-tep-thu-muc", detail: "Thao tác tạo, sao chép, di chuyển, xóa, khôi phục" },
-      { slug: "du-lieu-ca-nhan", detail: "Thiết kế hệ thống phân loại và sao lưu" },
-      { slug: "hop-tac-truc-tuyen", detail: "Cây thư mục nhóm ba cấp trên Google Drive" },
+      { slug: "prompt-dien-anh", detail: "9 prompt trên 3 tác vụ, 3 cấp độ; so sánh chất lượng câu trả lời" },
+      { slug: "sang-tao-voi-ai-tao-sinh", detail: "Bài viết chuyên đề kết hợp infographic với sự hỗ trợ của AI tạo sinh" },
+      { slug: "phu-yen-da-phuong-tien", detail: "Chiến dịch đa phương tiện: một thông điệp, ba định dạng" },
     ],
-    limit: "Phần dữ liệu cá nhân được làm trên tình huống giả định.",
+    challenge: "AI tạo ảnh sai chi tiết văn hóa; phông thiết kế lỗi dấu tiếng Việt; nén nội dung nghiên cứu vào video 75 giây.",
+    fix: "Loại phương án sai và viết lại văn bản; thay phông, giảm chữ, tự thêm thanh mã màu; mỗi cảnh video một ý, bỏ thuật ngữ hàn lâm.",
+    next: "Phát triển dựng video và thiết kế thị giác cho chủ đề điện ảnh; đính kèm tệp xuất bản cuối cùng cùng báo cáo.",
   },
   {
-    name: "AI Literacy",
-    vietnamese: "Hiểu biết về AI",
-    description: "Đọc đầu ra của AI với thái độ thẩm định: nhận ra lỗi, giới hạn và câu chuyện đạo đức đi kèm.",
+    name: "Tư duy phản biện & đạo đức AI",
+    vietnamese: "Critical Thinking & AI Ethics",
+    description:
+      "Đọc đầu ra của AI với thái độ thẩm định: nhận ra lỗi, giới hạn, rủi ro đạo đức và câu chuyện trách nhiệm đi kèm.",
     evidence: [
+      { slug: "bai-6", detail: "Sáu khía cạnh rủi ro đạo đức và sáu nguyên tắc cá nhân đề xuất (tình huống nhập vai)" },
       { slug: "sang-tao-voi-ai-tao-sinh", detail: "Loại ảnh sai văn hóa, viết lại văn bản, phân tích đạo đức" },
-      { slug: "prompt-dien-anh", detail: "So sánh chất lượng câu trả lời giữa các phiên bản" },
+      { slug: "prompt-dien-anh", detail: "Kiểm tra AI thực sự đã đọc gì trước khi chấp nhận câu trả lời" },
     ],
-    limit: "Bài 6 về sử dụng AI có trách nhiệm đang chờ tài liệu.",
-  },
-  {
-    name: "Prompt Engineering",
-    vietnamese: "Thiết kế câu lệnh",
-    description: "Viết prompt có vai trò, bối cảnh, cấu trúc, ví dụ mẫu và ràng buộc.",
-    evidence: [
-      { slug: "prompt-dien-anh", detail: "9 prompt trên 3 tác vụ, 3 cấp độ" },
-      { slug: "sang-tao-voi-ai-tao-sinh", detail: "Prompt cho văn bản, hình ảnh và thiết kế" },
-    ],
-    limit: "So sánh dựa trên đánh giá định tính, chưa có thang chấm lặp lại.",
-  },
-  {
-    name: "Digital Collaboration",
-    vietnamese: "Cộng tác số",
-    description: "Phân công, đồng soạn thảo, họp trực tuyến và giữ một nguồn tài liệu chung.",
-    evidence: [{ slug: "hop-tac-truc-tuyen", detail: "Một tuần làm việc nhóm với Zalo, Docs, Drive, Zoom" }],
-    limit: "Minh chứng từ một dự án nhóm ngắn hạn.",
+    challenge: "Ảo giác thông tin, đồng nhất hóa thẩm mỹ, thiên lệch bối cảnh phương Tây và rủi ro đánh mất tư duy độc lập.",
+    fix: "Đối chiếu tên tác giả, số liệu, trích dẫn với nguồn gốc; bổ sung tư liệu Việt Nam; giữ quyền quyết định cho người học.",
+    next: "Xác nhận sáu nguyên tắc cá nhân thành quan điểm chính thức và thực hành một nhiệm vụ học tập có minh bạch prompt đầy đủ.",
   },
 ];
 
@@ -133,3 +129,5 @@ export const reflections: { title: string; block: Block }[] = [
     },
   },
 ];
+
+export { transparencyRows };

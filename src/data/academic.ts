@@ -9,27 +9,38 @@ const BAI1 = "quan-ly-tep-thu-muc";
 const BAI3 = "prompt-dien-anh";
 const BAI4 = "hop-tac-truc-tuyen";
 const BAI5 = "sang-tao-voi-ai-tao-sinh";
-
 export const academicProjects: Project[] = [
   {
     slug: BAI1,
     category: "academic",
     code: "Bài 1",
     theme: "Sắp đặt",
-    title: "Quản lý tệp tin và thư mục",
-    summary: "Mười hai thao tác nền tảng trong File Explorer, ghi lại bằng ảnh chụp từng bước.",
+    title: "Quản lý tệp & dữ liệu cá nhân",
+    summary:
+      "Mười hai thao tác nền tảng trong File Explorer, ghép với bài tổ chức dữ liệu cá nhân: cấu trúc thư mục, quy tắc đặt tên và kế hoạch sao lưu.",
     pages: 4,
+    status: ["Nêu trong tài liệu", "Cần bổ sung minh chứng"],
+    profileNote:
+      "Gộp tài liệu bổ trợ DU_LIEU_CA_NHAN. Số liệu ví dụ 176/200 tệp = 88% là mô phỏng, không phải số liệu thật.",
+    journeyLabel: "Quản lý tệp & dữ liệu cá nhân",
+    extraDocuments: [{ slug: "du-lieu-ca-nhan", title: "Báo cáo thực hành: Tổ chức và quản lý dữ liệu cá nhân", pages: 4 }],
     intro: {
       source: "doc",
       text: "Bài thực hành các thao tác cơ bản với tệp và thư mục trên Windows, thực hiện trong thư mục ThucHanh_TrinhThiThuyLinh và minh họa bằng ảnh chụp màn hình.",
     },
     objectives: {
       source: "brief",
-      text: "Rèn luyện kỹ năng tạo, đổi tên, sao chép, di chuyển, xóa tập tin và thư mục một cách thành thạo trên hệ điều hành Windows.",
+      items: [
+        "Rèn luyện kỹ năng tạo, đổi tên, sao chép, di chuyển, xóa tập tin và thư mục một cách thành thạo trên hệ điều hành Windows",
+        "Đánh giá tình trạng dữ liệu cá nhân, thiết kế cách phân loại và đặt tên, lập phương án sao lưu",
+      ],
     },
     task: {
       source: "brief",
-      text: "Thực hiện lần lượt các yêu cầu trong File Explorer và nộp tài liệu kèm ảnh chụp màn hình minh họa chi tiết từng bước.",
+      items: [
+        "Thực hiện lần lượt các yêu cầu trong File Explorer và nộp tài liệu kèm ảnh chụp màn hình minh họa chi tiết từng bước",
+        "Bài bổ trợ: đánh giá trước khi tổ chức, thiết kế phân loại và đặt tên, tổ chức lại dữ liệu, lập chiến lược sao lưu, nêu thách thức và lợi ích",
+      ],
     },
     process: { source: "brief", text: "Trình tự mười hai bước được trình bày bên dưới." },
     tools: {
@@ -38,17 +49,35 @@ export const academicProjects: Project[] = [
     },
     product: {
       source: "doc",
-      text: "Tài liệu 4 trang gồm các bước thực hiện và ảnh chụp màn hình trên ổ C:.",
+      text: "Tài liệu 4 trang gồm các bước thực hiện và ảnh chụp màn hình trên ổ C:, ghép với báo cáo tổ chức dữ liệu cá nhân 4 trang (cấu trúc DU_LIEU_CA_NHAN, quy tắc đặt tên, lịch sao lưu).",
     },
     reflection: {
       source: "proposed",
-      text: "Bài tập đơn giản nhưng đặt nền cho cách tổ chức dữ liệu về sau: hiểu sự khác nhau giữa sao chép và di chuyển, giữa đưa vào Thùng rác và xóa vĩnh viễn giúp tôi thao tác có chủ đích hơn và tránh mất tệp ngoài ý muốn.",
+      text: "Bài tập đơn giản nhưng đặt nền cho cách tổ chức dữ liệu về sau: hiểu sự khác nhau giữa sao chép và di chuyển, giữa đưa vào Thùng rác và xóa vĩnh viễn giúp tôi thao tác có chủ đích hơn và tránh mất tệp ngoài ý muốn. Sắp xếp dữ liệu là một thói quen hơn là một lần dọn dẹp.",
     },
     outcomes: {
       source: "proposed",
-      items: ["Phân biệt Copy – Paste và Cut – Paste", "Biết khi nào tệp còn có thể khôi phục", "Dùng phím tắt cho các thao tác lặp lại"],
+      items: [
+        "Phân biệt Copy – Paste và Cut – Paste",
+        "Biết khi nào tệp còn có thể khôi phục",
+        "Dùng phím tắt cho các thao tác lặp lại",
+        "Giảm thời gian tìm kiếm và hạn chế nhầm lẫn phiên bản",
+      ],
     },
     features: [
+      {
+        kind: "tree",
+        title: "Cây thư mục cá nhân (tình huống giả định)",
+        root: "DU_LIEU_CA_NHAN",
+        branches: [
+          { name: "01_HOC_TAP", hint: "Tài liệu môn học" },
+          { name: "02_HINH_ANH", hint: "Ảnh cá nhân, học tập" },
+          { name: "03_VIDEO", hint: "Video dự án, cá nhân" },
+          { name: "04_TAI_LIEU_CA_NHAN", hint: "Hồ sơ, giấy tờ" },
+          { name: "05_DU_AN", hint: "Tệp theo từng dự án" },
+          { name: "06_LUU_TRU", hint: "Tài liệu cũ theo năm" },
+        ],
+      },
       {
         kind: "steps",
         title: "Trình tự thao tác",
@@ -79,9 +108,16 @@ export const academicProjects: Project[] = [
       fig(BAI1, 10, "Tệp trong Recycle Bin"),
       fig(BAI1, 11, "Cảnh báo xóa vĩnh viễn"),
       fig(BAI1, 12, "Sau khi khôi phục"),
+      { file: "du-lieu-ca-nhan-hinh-01.webp", caption: "Trước khi sắp xếp (minh họa giả định)" },
+      { file: "du-lieu-ca-nhan-hinh-02.webp", caption: "Thư mục cấp cao (minh họa giả định)" },
+      { file: "du-lieu-ca-nhan-hinh-03.webp", caption: "Thư mục con và tên tệp (minh họa giả định)" },
+      { file: "du-lieu-ca-nhan-hinh-04.webp", caption: "Sao lưu (minh họa giả định)" },
     ],
     links: [],
-    missing: ["Tài liệu chưa có trang bìa và phần tự nhận xét của người thực hiện."],
+    missing: [
+      "Tài liệu chưa có trang bìa và phần tự nhận xét của người thực hiện.",
+      "Số liệu và ảnh chụp từ việc sắp xếp dữ liệu thật.",
+    ],
   },
   {
     slug: "danh-gia-nguon-thong-tin",
@@ -92,6 +128,9 @@ export const academicProjects: Project[] = [
     summary: "Phim ảnh, hình ảnh điểm đến và ý định du lịch: 11 nguồn được đối chiếu và xếp hạng.",
     documentTitle: "Báo cáo thực hành: Tìm kiếm và đánh giá độ tin cậy của nguồn thông tin",
     pages: 7,
+    status: ["Nêu trong tài liệu", "Cần xác minh danh mục"],
+    profileNote:
+      "Ghi nhận 11 nguồn: 8 bài báo khoa học, 1 sách chuyên khảo, 2 nguồn mở; cần đối chiếu chuẩn Harvard.",
     intro: {
       source: "doc",
       text: "Báo cáo xem xét cách phim điện ảnh và truyền hình góp phần hình thành hình ảnh điểm đến và ý định du lịch của khán giả, liên hệ với bộ phim “Tôi thấy hoa vàng trên cỏ xanh” (2015) và các địa điểm tại Phú Yên.",
@@ -181,6 +220,8 @@ export const academicProjects: Project[] = [
     documentTitle: "Báo cáo bài tập thực hành thiết kế, tối ưu hóa và đánh giá hiệu quả kỹ thuật Prompt Engineering",
     date: "Tháng 10/2026",
     pages: 11,
+    status: ["Nêu trong tài liệu", "Cần bổ sung ảnh chụp màn hình"],
+    profileNote: "3 tác vụ điện ảnh × 3 cấp độ prompt trên GPT-4o & Gemini; đã loại bản trùng.",
     intro: {
       source: "doc",
       text: "Thử nghiệm so sánh prompt trên ba tác vụ gắn với ngành học: tóm tắt bài phân tích phim “Spirited Away”, giải thích khái niệm Mise-en-scène và tạo câu hỏi ôn tập về ngôn ngữ điện ảnh, kịch bản.",
@@ -271,6 +312,8 @@ export const academicProjects: Project[] = [
     documentTitle: "Báo cáo ứng dụng công cụ hợp tác trực tuyến và quản lý điều phối cá nhân trong dự án nhóm",
     date: "Tháng 10/2026",
     pages: 15,
+    status: ["Nêu trong tài liệu", "Cần xác nhận tài khoản minh chứng"],
+    profileNote: "Nhóm 19 — 5 thành viên; 4 công cụ: Zalo, Google Docs, Google Drive, Zoom.",
     intro: {
       source: "doc",
       text: "Nhóm 19 gồm 5 thành viên triển khai dự án nghiên cứu ứng dụng AI trong lĩnh vực khoa học xã hội, nhân văn và nghệ thuật. Báo cáo cá nhân ghi lại vai trò phụ trách nghiên cứu kịch bản và điều phối tài liệu.",
@@ -354,6 +397,9 @@ export const academicProjects: Project[] = [
     documentTitle: "Báo cáo dự án sáng tạo nội dung số với sự hỗ trợ của AI tạo sinh",
     date: "Tháng 10/2026",
     pages: 10,
+    status: ["Nêu trong tài liệu", "Cần tệp xuất bản cuối"],
+    profileNote:
+      "Màu sắc hoài niệm trong điện ảnh Việt Nam. Tỷ trọng AI <40% là nguyên tắc nêu trong báo cáo, chưa kiểm chứng độc lập.",
     intro: {
       source: "doc",
       text: "Một bài viết chuyên đề kết hợp infographic về bảng màu và thủ pháp tạo hình điện ảnh, dành cho sinh viên nghệ thuật, truyền thông và công chúng trẻ 18–25 tuổi.",
@@ -424,10 +470,19 @@ export const academicProjects: Project[] = [
     category: "academic",
     code: "Bài 6",
     theme: "Trách nhiệm",
-    title: "Sử dụng AI có trách nhiệm trong học thuật",
-    summary: "Đang chờ tài liệu bài làm.",
+    title: "Sử dụng AI có đạo đức và trách nhiệm",
+    summary:
+      "Tình huống nhập vai nhân vật Hoàng Anh: sáu khía cạnh rủi ro khi dùng AI tạo sinh, sáu nguyên tắc cá nhân đề xuất và khung bố cục infographic.",
+    documentTitle: "Bài tập tình huống nhập vai: Sử dụng AI có trách nhiệm trong học thuật",
     pages: 0,
-    intro: { source: "missing", text: "Tài liệu bài làm chưa được cung cấp." },
+    caveat:
+      "Hồ sơ này dựa trên bài tập tình huống nhập vai nhân vật Hoàng Anh (sinh viên năm 3, ngành Quản lý thông tin, liên hệ lý thuyết Chương 10), không đồng nhất với hồ sơ cá nhân của Trịnh Thị Thùy Linh. Sáu nguyên tắc cá nhân là ĐỀ XUẤT CHỜ XÁC NHẬN, chưa phải quan điểm đã thống nhất.",
+    status: ["Nhập vai", "Đề xuất chờ xác nhận", "Cần bổ sung minh chứng"],
+    journeyLabel: "Bài tập tình huống nhập vai (Hoàng Anh) · 6 nguyên tắc & Infographic đề xuất",
+    intro: {
+      source: "doc",
+      text: "Bài tập tình huống nhập vai nhân vật Hoàng Anh, sinh viên năm 3 ngành Quản lý thông tin, liên hệ lý thuyết Chương 10. Phân tích sáu khía cạnh rủi ro đạo đức khi dùng AI tạo sinh trong học tập và đề xuất nguyên tắc sử dụng cá nhân.",
+    },
     objectives: {
       source: "brief",
       text: "Phát triển kỹ năng sử dụng AI có trách nhiệm và đạo đức trong học tập và nghiên cứu.",
@@ -442,14 +497,58 @@ export const academicProjects: Project[] = [
         "Tạo infographic “Sử dụng AI có trách nhiệm trong học thuật”",
       ],
     },
-    process: { source: "missing", text: "Sẽ bổ sung khi có tài liệu." },
-    tools: { source: "missing", text: "Sẽ bổ sung khi có tài liệu." },
-    product: { source: "missing", text: "Chưa có sản phẩm để trình bày." },
-    reflection: { source: "missing", text: "Sẽ bổ sung khi có tài liệu." },
-    outcomes: { source: "missing", text: "Sẽ bổ sung khi có tài liệu." },
-    features: [],
+    process: {
+      source: "doc",
+      items: [
+        "Mất tư duy độc lập: giao toàn bộ lập luận cho AI làm suy giảm năng lực riêng",
+        "Không khai báo AI: dùng công cụ mà không ghi rõ phạm vi hỗ trợ",
+        "Ảo giác thông tin (hallucination): AI đưa ra tên tác giả, số liệu, trích dẫn không có thật",
+        "Rò rỉ dữ liệu & quyền riêng tư: nhập nội dung chưa công bố lên nền tảng thiếu kiểm soát",
+        "Thiên lệch bối cảnh phương Tây: câu trả lời thiếu tư liệu và thực tiễn Việt Nam",
+        "Lệ thuộc công nghệ: phụ thuộc kéo dài khiến kỹ năng gốc mai một",
+      ],
+    },
+    tools: { source: "missing", text: "Bài làm gốc không ghi công cụ AI cụ thể đã dùng trong tình huống." },
+    product: {
+      source: "doc",
+      text: "Phân tích sáu khía cạnh rủi ro đạo đức và đoạn phản tư nhấn mạnh rủi ro đánh mất tư duy độc lập; kèm sáu nguyên tắc cá nhân đề xuất và khung bố cục infographic “Hỗ trợ tư duy, không thay thế tư duy”.",
+    },
+    reflection: {
+      source: "doc",
+      text: "Trong sáu rủi ro, rủi ro đáng lo nhất là đánh mất tư duy độc lập: khi mọi lập luận cốt lõi đều được giao cho AI, người học không còn cách kiểm tra xem điều gì là đúng. Vì vậy các nguyên tắc dưới đây đặt việc giữ chủ quyền tư duy lên hàng đầu và xem AI là chỗ dẫn, không phải người quyết.",
+    },
+    outcomes: {
+      source: "doc",
+      items: [
+        "Nhận diện được sáu nhóm rủi ro đạo đức khi dùng AI tạo sinh",
+        "Hiểu rằng minh bạch khai báo và kiểm chứng nguồn là hai thói quen bắt buộc",
+        "Có khung nguyên tắc cá nhân để tự đánh giá trước khi nộp bài",
+      ],
+    },
+    proposedPrinciples: [
+      "Giữ chủ quyền tư duy — không giao toàn bộ lập luận cốt lõi cho AI.",
+      "Minh bạch nguồn hỗ trợ — ghi công cụ, phạm vi và đóng góp cá nhân.",
+      "Kiểm chứng chống ảo giác — đối chiếu tên tác giả, số liệu, trích dẫn với nguồn gốc.",
+      "Bảo vệ dữ liệu & quyền riêng tư — không nhập dữ liệu chưa công bố hay thông tin nhạy cảm lên nền tảng thiếu kiểm soát.",
+      "Hiệu chỉnh thiên lệch bối cảnh — bổ sung tư liệu, quy định và thực tiễn Việt Nam.",
+      "Rèn năng lực không lệ thuộc — duy trì đọc gốc, tự viết và kiểm tra tư duy độc lập.",
+    ],
+    features: [
+      {
+        kind: "steps",
+        title: "Khung bố cục infographic đề xuất — “Hỗ trợ tư duy, không thay thế tư duy”",
+        steps: [
+          { label: "Khối 1", text: "Ba vùng ranh giới: Xanh (gợi ý, soát lỗi) · Vàng (tóm tắt có kiểm chứng, khai báo) · Đỏ (nộp nguyên bản, bịa nguồn, rò rỉ dữ liệu)." },
+          { label: "Khối 2", text: "Lưới 2×3 giới thiệu sáu nguyên tắc cá nhân ở trên." },
+          { label: "Khối 3", text: "Checklist 30 giây trước khi nộp bài." },
+        ],
+        note: "Bố cục này là đề xuất thiết kế, chưa có tệp infographic hoàn chỉnh.",
+      },
+    ],
     figures: [],
     links: [],
-    missing: ["Tệp bài làm Bài 6 (báo cáo và infographic)."],
+    missing: [
+      "Chờ bổ sung tệp Infographic hoàn chỉnh, 1 nhiệm vụ học tập có minh bạch prompt/đầu ra/trích dẫn gắn với hồ sơ cá nhân và văn bản chính sách AI chính thức nếu có.",
+    ],
   },
 ];
